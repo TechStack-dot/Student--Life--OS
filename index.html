@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STUDENT LIFE OS — Student Command Center</title>
+    <meta
+      name="description"
+      content="A unified student command center for daily planning, personal finance, goals, habits, wellness, and progress analytics."
+    />
+    <meta property="og:title" content="STUDENT LIFE OS — Student Command Center" />
+    <meta
+      property="og:description"
+      content="A unified student command center for daily planning, personal finance, goals, habits, wellness, and progress analytics."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Manrope (Headings & Stats) + Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Relative stylesheet for static Vercel & Vite compatibility -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Chart.js for data visualizations (graceful Canvas fallback included in script.js) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Mobile Sidebar Backdrop -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- LEFT SIDEBAR -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <a href="#dashboard" class="brand-lockup" data-nav="dashboard">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect x="2" y="2" width="24" height="24" rx="7" fill="#8FAF83" />
+                <path
+                  d="M9 14.5L12.5 18L19.5 10.5"
+                  stroke="#FFFDF4"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="20.5" cy="7.5" r="2.5" fill="#E8C75A" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title">STUDENT LIFE OS</span>
+              <span class="brand-tagline">Your Life. Your Goals. Your Control.</span>
+            </span>
+          </a>
+          <button
+            id="sidebar-close-btn"
+            class="icon-btn mobile-only"
+            type="button"
+            aria-label="Close navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Workspace Sections">
+          <button class="nav-item is-active" type="button" data-section="dashboard">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="nav-item" type="button" data-section="planner">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Daily Planner</span>
+          </button>
+
+          <button class="nav-item" type="button" data-section="finance">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+            </svg>
+            <span>Personal Finance</span>
+          </button>
+
+          <button class="nav-item" type="button" data-section="goals">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="6"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+            <span>Goal Management</span>
+          </button>
+
+          <button class="nav-item" type="button" data-section="habits">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="m9 16 2 2 4-4"></path>
+            </svg>
+            <span>Habit Tracker</span>
+          </button>
+
+          <button class="nav-item" type="button" data-section="wellness">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+            <span>Student Wellness</span>
+          </button>
+
+          <button class="nav-item" type="button" data-section="reports">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Progress Reports</span>
+          </button>
+
+          <button class="nav-item" type="button" data-section="about">
+            <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>About Project</span>
+          </button>
+        </nav>
+
+        <!-- Sidebar Bottom Profile & Settings -->
+        <div class="sidebar-footer">
+          <div class="sidebar-profile">
+            <div class="avatar-frame avatar-sm">
+              <img
+                src="./src/assets/images/vishal_avatar_1796400543415.jpg"
+                alt="Vishal Mishra profile photo"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="avatar-fallback" aria-hidden="true">VM</span>
+            </div>
+            <div class="sidebar-profile-meta">
+              <div class="sidebar-profile-name" data-profile-name>Vishal Mishra</div>
+              <div class="sidebar-profile-sub" data-profile-academic>B.Tech CSE · Sem I</div>
+            </div>
+            <button
+              id="open-settings-btn"
+              class="icon-btn"
+              type="button"
+              title="Settings & Demo Data"
+              aria-label="Open Settings"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN WORKSPACE -->
+      <div class="main-column">
+        <!-- TOP NAVIGATION BAR -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              id="sidebar-open-btn"
+              class="icon-btn mobile-only"
+              type="button"
+              aria-label="Open navigation menu"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+
+            <div class="search-wrapper">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="global-search-input"
+                type="search"
+                class="search-input"
+                placeholder="Search tasks, goals, expenses, habits..."
+                autocomplete="off"
+                aria-label="Global workspace search"
+              />
+              <div id="global-search-results" class="search-dropdown" hidden></div>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="topbar-date" id="topbar-current-date">Friday, Dec 4, 2026</div>
+
+            <div class="notification-anchor">
+              <button
+                id="notification-btn"
+                class="icon-btn notification-btn"
+                type="button"
+                aria-label="View notifications"
+                aria-expanded="false"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                </svg>
+                <span id="notification-count" class="notification-count">3</span>
+              </button>
+
+              <div id="notification-popover" class="notification-popover" hidden>
+                <div class="popover-header">
+                  <span class="popover-title">Notifications</span>
+                  <button id="mark-all-read-btn" class="text-link-btn" type="button">Mark all read</button>
+                </div>
+                <ul id="notification-list" class="notification-list"></ul>
+              </div>
+            </div>
+
+            <div class="topbar-profile">
+              <div class="avatar-frame avatar-md">
+                <img
+                  src="./src/assets/images/vishal_avatar_1796400543415.jpg"
+                  alt="Vishal Mishra"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <span class="avatar-fallback" aria-hidden="true">VM</span>
+              </div>
+              <div class="topbar-profile-info">
+                <span class="topbar-profile-name" data-profile-name>Vishal Mishra</span>
+                <span class="topbar-profile-academic" data-profile-academic-full>B.Tech CSE | Semester I</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- MAIN CONTENT VIEWPORT -->
+        <main class="content-viewport">
+          <!-- 1. DASHBOARD OVERVIEW -->
+          <section id="section-dashboard" class="page-section is-active" aria-labelledby="dashboard-heading">
+            <div class="welcome-banner">
+              <div>
+                <h1 id="dashboard-heading" class="welcome-title">Good Morning, <span data-profile-firstname>Vishal</span>!</h1>
+                <p class="welcome-subtitle">Make today count. Build the life you want.</p>
+              </div>
+              <div class="welcome-actions">
+                <button class="btn btn-secondary" type="button" data-quick-nav="finance">Log Expense</button>
+                <button class="btn btn-primary" type="button" data-quick-nav="planner">+ Add Task</button>
+              </div>
+            </div>
+
+            <!-- Five Metric Cards -->
+            <div class="kpi-grid-5">
+              <article class="metric-card" data-quick-nav="finance" tabindex="0">
+                <div class="metric-top">
+                  <span class="metric-label">Total Balance</span>
+                  <span class="metric-icon-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="metric-value tabular-nums" id="dash-total-balance">₹14,850</div>
+                <div class="metric-sub" id="dash-balance-sub">Income ₹21,000 minus expenses</div>
+                <div class="metric-bar"><span id="dash-balance-bar" style="width: 71%;"></span></div>
+              </article>
+
+              <article class="metric-card" data-quick-nav="finance" tabindex="0">
+                <div class="metric-top">
+                  <span class="metric-label">Monthly Expenses</span>
+                  <span class="metric-icon-box metric-icon-highlight" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="metric-value tabular-nums" id="dash-monthly-expenses">₹6,150</div>
+                <div class="metric-sub" id="dash-expenses-sub">61% of ₹10,000 budget used</div>
+                <div class="metric-bar metric-bar-highlight"><span id="dash-expenses-bar" style="width: 62%;"></span></div>
+              </article>
+
+              <article class="metric-card" data-quick-nav="planner" tabindex="0">
+                <div class="metric-top">
+                  <span class="metric-label">Daily Tasks</span>
+                  <span class="metric-icon-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 11l3 3L22 4"></path>
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="metric-value tabular-nums" id="dash-daily-tasks">5/7</div>
+                <div class="metric-sub" id="dash-tasks-sub">71% daily plan completed</div>
+                <div class="metric-bar"><span id="dash-tasks-bar" style="width: 71%;"></span></div>
+              </article>
+
+              <article class="metric-card" data-quick-nav="goals" tabindex="0">
+                <div class="metric-top">
+                  <span class="metric-label">Active Goals</span>
+                  <span class="metric-icon-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <circle cx="12" cy="12" r="6"></circle>
+                      <circle cx="12" cy="12" r="2"></circle>
+                    </svg>
+                  </span>
+                </div>
+                <div class="metric-value tabular-nums" id="dash-active-goals">4</div>
+                <div class="metric-sub" id="dash-goals-sub">Avg. 54% milestone progress</div>
+                <div class="metric-bar"><span id="dash-goals-bar" style="width: 54%;"></span></div>
+              </article>
+
+              <article class="metric-card" data-quick-nav="habits" tabindex="0">
+                <div class="metric-top">
+                  <span class="metric-label">Study Streak</span>
+                  <span class="metric-icon-box metric-icon-highlight" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="metric-value tabular-nums" id="dash-study-streak">18 Days</div>
+                <div class="metric-sub" id="dash-streak-sub">Consistent coding & study</div>
+                <div class="metric-bar metric-bar-highlight"><span id="dash-streak-bar" style="width: 85%;"></span></div>
+              </article>
+            </div>
+
+            <!-- Charts & Productivity Score -->
+            <div class="dashboard-split">
+              <div class="panel panel-wide">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Weekly Productivity</h2>
+                    <p class="panel-subtitle">Computed from daily tasks, habit check-ins, and focus score</p>
+                  </div>
+                  <button class="text-link-btn" type="button" data-quick-nav="reports">Full Analytics →</button>
+                </div>
+                <div class="chart-box">
+                  <canvas id="dashboard-productivity-chart" aria-label="Weekly productivity chart"></canvas>
+                </div>
+              </div>
+
+              <div class="panel score-panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Productivity Score</h2>
+                    <p class="panel-subtitle">Live overall performance index</p>
+                  </div>
+                </div>
+                <div class="score-gauge-wrap">
+                  <svg class="score-ring" viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">
+                    <circle class="score-ring-track" cx="70" cy="70" r="56"></circle>
+                    <circle
+                      id="overall-score-arc"
+                      class="score-ring-fill"
+                      cx="70"
+                      cy="70"
+                      r="56"
+                      stroke-dasharray="351.86"
+                      stroke-dashoffset="70"
+                    ></circle>
+                  </svg>
+                  <div class="score-center">
+                    <span class="score-number tabular-nums" id="overall-productivity-score">80</span>
+                    <span class="score-unit">out of 100</span>
+                  </div>
+                </div>
+                <div class="score-breakdown" id="score-breakdown-list"></div>
+              </div>
+            </div>
+
+            <!-- Quick Overview Lists -->
+            <div class="dashboard-lower">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Today’s Priority Queue</h2>
+                    <p class="panel-subtitle">Pending tasks requiring focus today</p>
+                  </div>
+                  <button class="text-link-btn" type="button" data-quick-nav="planner">Manage Tasks →</button>
+                </div>
+                <div id="dash-priority-tasks" class="compact-list"></div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Recent Expenses & Goals</h2>
+                    <p class="panel-subtitle">Latest wallet activity and active study goals</p>
+                  </div>
+                  <button class="text-link-btn" type="button" data-quick-nav="finance">View Ledger →</button>
+                </div>
+                <div id="dash-recent-activity" class="compact-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. DAILY PLANNER -->
+          <section id="section-planner" class="page-section" aria-labelledby="planner-heading" hidden>
+            <div class="section-header">
+              <div>
+                <h1 id="planner-heading" class="section-title">Daily Planner</h1>
+                <p class="section-subtitle">Organize coursework, coding sessions, and daily commitments</p>
+              </div>
+              <div class="planner-progress-summary">
+                <span class="tabular-nums" id="planner-completion-text">71% Completed (5/7)</span>
+                <div class="inline-progress-track">
+                  <div id="planner-completion-bar" class="inline-progress-fill" style="width: 71%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="workspace-two-col">
+              <!-- Task Form -->
+              <div class="panel form-panel">
+                <div class="panel-header">
+                  <h2 class="panel-title" id="task-form-title">Add New Task</h2>
+                </div>
+                <form id="task-form" class="app-form" novalidate>
+                  <input type="hidden" id="task-edit-id" />
+                  <div class="form-group">
+                    <label for="task-title">Task Title</label>
+                    <input id="task-title" type="text" placeholder="e.g., Complete Java OOP Assignment" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="task-desc">Description</label>
+                    <textarea id="task-desc" rows="3" placeholder="Notes, chapters, or deliverables..."></textarea>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="task-due">Due Date</label>
+                      <input id="task-due" type="date" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="task-priority">Priority</label>
+                      <select id="task-priority">
+                        <option value="High">High</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Low">Low</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="task-category">Category</label>
+                    <select id="task-category">
+                      <option value="Academics">Academics</option>
+                      <option value="Coding">Coding</option>
+                      <option value="Project">Project</option>
+                      <option value="Exam Prep">Exam Prep</option>
+                      <option value="Personal">Personal</option>
+                    </select>
+                  </div>
+                  <p class="form-error" id="task-form-error" hidden></p>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="task-submit-btn">Save Task</button>
+                    <button type="button" class="btn btn-secondary" id="task-cancel-edit-btn" hidden>Cancel Edit</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Task List & Filters -->
+              <div class="panel list-panel">
+                <div class="toolbar-row">
+                  <div class="segmented-control" role="tablist" aria-label="Filter tasks by status">
+                    <button type="button" class="seg-btn is-active" data-task-filter="all">All</button>
+                    <button type="button" class="seg-btn" data-task-filter="pending">Pending</button>
+                    <button type="button" class="seg-btn" data-task-filter="completed">Completed</button>
+                  </div>
+                  <div class="toolbar-filters">
+                    <select id="task-priority-filter" class="compact-select" aria-label="Filter by priority">
+                      <option value="all">All Priorities</option>
+                      <option value="High">High Priority</option>
+                      <option value="Medium">Medium Priority</option>
+                      <option value="Low">Low Priority</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="task-list-container" class="task-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. PERSONAL FINANCE -->
+          <section id="section-finance" class="page-section" aria-labelledby="finance-heading" hidden>
+            <div class="section-header">
+              <div>
+                <h1 id="finance-heading" class="section-title">Personal Finance</h1>
+                <p class="section-subtitle">Track monthly allowance, campus expenses, and category spending</p>
+              </div>
+            </div>
+
+            <div class="kpi-grid-4">
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Available Balance</span></div>
+                <div class="metric-value tabular-nums" id="fin-balance">₹14,850</div>
+                <div class="metric-sub">Net funds available</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Monthly Income</span></div>
+                <div class="metric-value tabular-nums" id="fin-income">₹21,000</div>
+                <div class="metric-sub">Allowance & freelance</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Total Expenses</span></div>
+                <div class="metric-value tabular-nums" id="fin-expenses">₹6,150</div>
+                <div class="metric-sub">Current month outflow</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Remaining Budget</span></div>
+                <div class="metric-value tabular-nums" id="fin-remaining-budget">₹3,850</div>
+                <div class="metric-sub" id="fin-budget-sub">Monthly cap: ₹10,000</div>
+              </article>
+            </div>
+
+            <div class="finance-layout">
+              <!-- Add Transaction Form -->
+              <div class="panel form-panel">
+                <div class="panel-header">
+                  <h2 class="panel-title" id="tx-form-title">Record Transaction</h2>
+                </div>
+                <form id="tx-form" class="app-form" novalidate>
+                  <input type="hidden" id="tx-edit-id" />
+                  <div class="segmented-control full-width" role="radiogroup" aria-label="Transaction type">
+                    <button type="button" class="seg-btn is-active" data-tx-type="expense">Expense</button>
+                    <button type="button" class="seg-btn" data-tx-type="income">Income</button>
+                  </div>
+                  <input type="hidden" id="tx-type" value="expense" />
+
+                  <div class="form-group">
+                    <label for="tx-desc">Description</label>
+                    <input id="tx-desc" type="text" placeholder="e.g., Campus Canteen Lunch" required />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="tx-amount">Amount (₹)</label>
+                      <input id="tx-amount" type="number" min="1" step="1" placeholder="250" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="tx-date">Date</label>
+                      <input id="tx-date" type="date" required />
+                    </div>
+                  </div>
+                  <div class="form-group" id="tx-category-group">
+                    <label for="tx-category">Category</label>
+                    <select id="tx-category">
+                      <option value="Food & Canteen">Food & Canteen</option>
+                      <option value="Education">Education</option>
+                      <option value="Transportation">Transportation</option>
+                      <option value="Shopping">Shopping</option>
+                      <option value="Entertainment">Entertainment</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                  <p class="form-error" id="tx-form-error" hidden></p>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="tx-submit-btn">Add Expense</button>
+                    <button type="button" class="btn btn-secondary" id="tx-cancel-edit-btn" hidden>Cancel Edit</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Category Breakdown -->
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Category-Wise Breakdown</h2>
+                    <p class="panel-subtitle">Distribution across expense categories</p>
+                  </div>
+                </div>
+                <div class="finance-chart-split">
+                  <div class="chart-box chart-box-sm">
+                    <canvas id="finance-category-chart" aria-label="Category expense chart"></canvas>
+                  </div>
+                  <div id="finance-category-list" class="category-breakdown-list"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Transaction History Table -->
+            <div class="panel">
+              <div class="toolbar-row">
+                <div>
+                  <h2 class="panel-title">Recent Transaction History</h2>
+                  <p class="panel-subtitle">All income and expense entries sorted by date</p>
+                </div>
+                <div class="toolbar-filters">
+                  <select id="tx-filter-category" class="compact-select" aria-label="Filter transactions by category">
+                    <option value="all">All Categories</option>
+                    <option value="Food & Canteen">Food & Canteen</option>
+                    <option value="Education">Education</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                    <option value="Income">Income Only</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Description</th>
+                      <th>Category</th>
+                      <th>Date</th>
+                      <th class="text-right">Amount</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tx-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. GOAL MANAGEMENT -->
+          <section id="section-goals" class="page-section" aria-labelledby="goals-heading" hidden>
+            <div class="section-header">
+              <div>
+                <h1 id="goals-heading" class="section-title">Goal Management</h1>
+                <p class="section-subtitle">Define academic milestones, monitor progress, and complete targets</p>
+              </div>
+            </div>
+
+            <div class="workspace-two-col">
+              <div class="panel form-panel">
+                <div class="panel-header">
+                  <h2 class="panel-title" id="goal-form-title">Create New Goal</h2>
+                </div>
+                <form id="goal-form" class="app-form" novalidate>
+                  <input type="hidden" id="goal-edit-id" />
+                  <div class="form-group">
+                    <label for="goal-title">Goal Title</label>
+                    <input id="goal-title" type="text" placeholder="e.g., Solve 100 DSA Questions" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="goal-desc">Description</label>
+                    <textarea id="goal-desc" rows="3" placeholder="Milestones, resources, or target outcome..."></textarea>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="goal-date">Target Date</label>
+                      <input id="goal-date" type="date" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="goal-progress">Progress (<span id="goal-progress-output" class="tabular-nums">25%</span>)</label>
+                      <input id="goal-progress" type="range" min="0" max="100" step="5" value="25" />
+                    </div>
+                  </div>
+                  <p class="form-error" id="goal-form-error" hidden></p>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="goal-submit-btn">Save Goal</button>
+                    <button type="button" class="btn btn-secondary" id="goal-cancel-edit-btn" hidden>Cancel Edit</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="goals-columns">
+                <div class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2 class="panel-title">Active Goals (<span id="active-goals-count" class="tabular-nums">4</span>)</h2>
+                      <p class="panel-subtitle">Use the slider or step buttons to update progress</p>
+                    </div>
+                  </div>
+                  <div id="active-goals-list" class="goals-grid"></div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <div>
+                      <h2 class="panel-title">Completed Goals (<span id="completed-goals-count" class="tabular-nums">0</span>)</h2>
+                      <p class="panel-subtitle">Milestones that reached 100% completion</p>
+                    </div>
+                  </div>
+                  <div id="completed-goals-list" class="goals-grid"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. HABIT TRACKER -->
+          <section id="section-habits" class="page-section" aria-labelledby="habits-heading" hidden>
+            <div class="section-header">
+              <div>
+                <h1 id="habits-heading" class="section-title">Habit Tracker</h1>
+                <p class="section-subtitle">Build daily consistency across study, health, and reading routines</p>
+              </div>
+              <div class="planner-progress-summary">
+                <span class="tabular-nums" id="habit-weekly-summary">74% Weekly Consistency</span>
+                <div class="inline-progress-track">
+                  <div id="habit-weekly-bar" class="inline-progress-fill" style="width: 74%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <form id="habit-form" class="inline-add-form" novalidate>
+                <div class="form-group inline-grow">
+                  <label for="habit-name" class="sr-only">New habit name</label>
+                  <input id="habit-name" type="text" placeholder="Add a new daily habit (e.g., Practice Typing 20 mins)" required />
+                </div>
+                <button type="submit" class="btn btn-primary">+ Add Habit</button>
+              </form>
+              <p class="form-error" id="habit-form-error" hidden></p>
+
+              <div class="table-wrap">
+                <table class="habit-table">
+                  <thead>
+                    <tr>
+                      <th>Habit</th>
+                      <th class="text-center">Mon</th>
+                      <th class="text-center">Tue</th>
+                      <th class="text-center">Wed</th>
+                      <th class="text-center">Thu</th>
+                      <th class="text-center">Fri</th>
+                      <th class="text-center">Sat</th>
+                      <th class="text-center">Sun</th>
+                      <th class="text-right">Streak</th>
+                      <th class="text-right">Rate</th>
+                      <th class="text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="habit-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. STUDENT WELLNESS -->
+          <section id="section-wellness" class="page-section" aria-labelledby="wellness-heading" hidden>
+            <div class="section-header">
+              <div>
+                <h1 id="wellness-heading" class="section-title">Student Wellness</h1>
+                <p class="section-subtitle">Balance academic output with sleep, hydration, movement, and focus</p>
+              </div>
+            </div>
+
+            <div class="kpi-grid-5">
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Sleep Duration</span></div>
+                <div class="metric-value tabular-nums" id="well-sleep-val">7.5 hrs</div>
+                <div class="metric-sub">Target: 8.0 hrs / night</div>
+                <div class="metric-bar"><span id="well-sleep-bar" style="width: 94%;"></span></div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Water Intake</span></div>
+                <div class="metric-value tabular-nums" id="well-water-val">2.4 L</div>
+                <div class="metric-sub">Target: 3.0 L / day</div>
+                <div class="metric-bar"><span id="well-water-bar" style="width: 80%;"></span></div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Exercise</span></div>
+                <div class="metric-value tabular-nums" id="well-exercise-val">35 min</div>
+                <div class="metric-sub">Target: 45 min / day</div>
+                <div class="metric-bar"><span id="well-exercise-bar" style="width: 78%;"></span></div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Daily Mood</span></div>
+                <div class="metric-value" id="well-mood-val">Focused</div>
+                <div class="metric-sub">Recorded for today</div>
+                <div class="metric-bar metric-bar-highlight"><span style="width: 100%;"></span></div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Focus Score</span></div>
+                <div class="metric-value tabular-nums" id="well-focus-val">84/100</div>
+                <div class="metric-sub">Deep study concentration</div>
+                <div class="metric-bar metric-bar-highlight"><span id="well-focus-bar" style="width: 84%;"></span></div>
+              </article>
+            </div>
+
+            <div class="workspace-two-col">
+              <div class="panel form-panel">
+                <div class="panel-header">
+                  <h2 class="panel-title">Update Today’s Wellness Log</h2>
+                </div>
+                <form id="wellness-form" class="app-form" novalidate>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="well-sleep-input">Sleep (Hours)</label>
+                      <input id="well-sleep-input" type="number" min="0" max="16" step="0.5" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="well-water-input">Water Intake (Liters)</label>
+                      <input id="well-water-input" type="number" min="0" max="8" step="0.25" required />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="well-exercise-input">Exercise (Minutes)</label>
+                      <input id="well-exercise-input" type="number" min="0" max="300" step="5" required />
+                    </div>
+                    <div class="form-group">
+                      <label for="well-study-input">Study Hours Today</label>
+                      <input id="well-study-input" type="number" min="0" max="16" step="0.5" required />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label>Daily Mood</label>
+                    <div class="mood-selector" id="mood-selector">
+                      <button type="button" class="mood-btn" data-mood="Energized">Energized</button>
+                      <button type="button" class="mood-btn" data-mood="Focused">Focused</button>
+                      <button type="button" class="mood-btn" data-mood="Calm">Calm</button>
+                      <button type="button" class="mood-btn" data-mood="Tired">Tired</button>
+                      <button type="button" class="mood-btn" data-mood="Stressed">Stressed</button>
+                    </div>
+                    <input type="hidden" id="well-mood-input" value="Focused" />
+                  </div>
+                  <div class="form-group">
+                    <label for="well-focus-input">Focus Score (<span id="well-focus-output" class="tabular-nums">84</span>/100)</label>
+                    <input id="well-focus-input" type="range" min="10" max="100" step="1" />
+                  </div>
+                  <p class="form-error" id="wellness-form-error" hidden></p>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Wellness Record</button>
+                    <button type="button" class="btn btn-secondary" id="quick-water-btn">+ 0.25L Water</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Recent Wellness Check-Ins</h2>
+                    <p class="panel-subtitle">7-day sleep, focus, and study balance</p>
+                  </div>
+                </div>
+                <div class="chart-box chart-box-sm">
+                  <canvas id="wellness-trend-chart" aria-label="Wellness sleep and focus trend"></canvas>
+                </div>
+                <div id="wellness-history-list" class="compact-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. PROGRESS REPORTS -->
+          <section id="section-reports" class="page-section" aria-labelledby="reports-heading" hidden>
+            <div class="section-header">
+              <div>
+                <h1 id="reports-heading" class="section-title">Progress Reports</h1>
+                <p class="section-subtitle">Real-time analytics synthesized from your tasks, finances, habits, goals, and wellness logs</p>
+              </div>
+              <button id="export-report-btn" class="btn btn-secondary" type="button">Export JSON Backup</button>
+            </div>
+
+            <div class="kpi-grid-4">
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Task Completion Rate</span></div>
+                <div class="metric-value tabular-nums" id="rep-task-rate">71%</div>
+                <div class="metric-sub" id="rep-task-sub">5 of 7 tasks completed</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Habit Consistency</span></div>
+                <div class="metric-value tabular-nums" id="rep-habit-rate">74%</div>
+                <div class="metric-sub" id="rep-habit-sub">Across 5 tracked habits</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Goal Completion</span></div>
+                <div class="metric-value tabular-nums" id="rep-goal-rate">54%</div>
+                <div class="metric-sub" id="rep-goal-sub">Average milestone progress</div>
+              </article>
+              <article class="metric-card">
+                <div class="metric-top"><span class="metric-label">Weekly Study Hours</span></div>
+                <div class="metric-value tabular-nums" id="rep-study-hours">28.5 hrs</div>
+                <div class="metric-sub" id="rep-study-sub">Logged from daily check-ins</div>
+              </article>
+            </div>
+
+            <div class="reports-grid">
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Weekly Productivity & Study Hours</h2>
+                    <p class="panel-subtitle">Combined score and daily study duration</p>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="reports-productivity-chart" aria-label="Reports weekly productivity chart"></canvas>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Monthly Expense Distribution</h2>
+                    <p class="panel-subtitle">Calculated directly from recorded transactions</p>
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="reports-expense-chart" aria-label="Reports monthly expenses chart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Goal & Habit Performance Summary</h2>
+                  <p class="panel-subtitle">Cross-module completion metrics</p>
+                </div>
+              </div>
+              <div id="reports-summary-bars" class="summary-bars-grid"></div>
+            </div>
+          </section>
+
+          <!-- 8. ABOUT PROJECT -->
+          <section id="section-about" class="page-section" aria-labelledby="about-heading" hidden>
+            <div class="about-hero panel">
+              <div class="about-kicker">Innovation Carnival Showcase · B.Tech CSE Semester I</div>
+              <h1 id="about-heading" class="about-title">STUDENT LIFE OS — Premium Student Command Center</h1>
+              <p class="about-lead">
+                An all-in-one personal productivity, financial clarity, goal execution, and student wellness platform engineered to replace scattered notebooks and disconnected apps with one calm, unified workspace.
+              </p>
+              <div class="about-meta-line">
+                <span>Developer: Vishal Mishra</span>
+                <span aria-hidden="true">·</span>
+                <span>Program: B.Tech Computer Science & Engineering</span>
+                <span aria-hidden="true">·</span>
+                <span>Architecture: Zero-Backend Static Web App</span>
+              </div>
+            </div>
+
+            <div class="about-grid">
+              <article class="panel">
+                <h2 class="panel-title">Project Introduction</h2>
+                <p class="about-prose">
+                  College students juggle daily assignments, DSA practice, tight monthly budgets, sleep schedules, and personal habits across half a dozen separate tools. STUDENT LIFE OS consolidates these workflows into a single browser-native command center with real-time cross-module analytics and instant persistence.
+                </p>
+              </article>
+
+              <article class="panel">
+                <h2 class="panel-title">Main Objectives</h2>
+                <ul class="about-list">
+                  <li>Centralize academic planning, budgeting, goals, habits, and wellness in one interface.</li>
+                  <li>Deliver immediate visual feedback through live-calculated dashboards and charts.</li>
+                  <li>Ensure 100% client-side privacy and offline persistence using browser LocalStorage.</li>
+                  <li>Provide a clean, distraction-free cream and sage visual system built for daily focus.</li>
+                </ul>
+              </article>
+
+              <article class="panel">
+                <h2 class="panel-title">Key Features</h2>
+                <ul class="about-list">
+                  <li>Interactive Daily Planner with priorities, categories, filters, and live completion ratio.</li>
+                  <li>Personal Finance Ledger with automatic balance, budget tracking, and category breakdowns.</li>
+                  <li>Goal Management with milestone sliders and automatic active-to-completed graduation.</li>
+                  <li>Weekly Habit Matrix with streak calculation and Wellness Tracker with focus scoring.</li>
+                </ul>
+              </article>
+
+              <article class="panel">
+                <h2 class="panel-title">Technologies Used</h2>
+                <ul class="about-list">
+                  <li>HTML5 semantic structure with accessible landmarks and form controls.</li>
+                  <li>CSS3 custom design tokens, Flexbox/Grid responsive architecture, and tabular numerals.</li>
+                  <li>Vanilla JavaScript (ES6+) modular state management and LocalStorage persistence.</li>
+                  <li>Chart.js data visualization with custom Canvas fallback and Google Fonts (Manrope & Inter).</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel-title">Future Scope & Innovation Carnival Roadmap</h2>
+              <div class="roadmap-grid">
+                <div class="roadmap-item">
+                  <h3>01. Semester Timetable & Exam Countdown</h3>
+                  <p>Integrate weekly class schedules, attendance alerts, and automated exam revision blocks directly into the Daily Planner.</p>
+                </div>
+                <div class="roadmap-item">
+                  <h3>02. Pomodoro Focus Timer</h3>
+                  <p>Attach deep-work timers to individual tasks and goals so study hours log automatically to Student Wellness and Progress Reports.</p>
+                </div>
+                <div class="roadmap-item">
+                  <h3>03. Cloud Sync & Shared Study Rooms</h3>
+                  <p>Optional encrypted cloud backup and peer accountability groups while keeping offline-first LocalStorage speed.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="settings-modal-title" class="panel-title">Workspace Settings</h2>
+          <button class="icon-btn" type="button" data-close-modal="settings-modal" aria-label="Close settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <form id="settings-form" class="app-form" novalidate>
+          <div class="form-group">
+            <label for="setting-name">Student Name</label>
+            <input id="setting-name" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="setting-academic">Academic Details</label>
+            <input id="setting-academic" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="setting-budget">Monthly Expense Budget Target (₹)</label>
+            <input id="setting-budget" type="number" min="500" step="100" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+        <div class="modal-divider"></div>
+        <div class="danger-zone">
+          <div>
+            <h3 class="danger-title">Reset Demo Data</h3>
+            <p class="danger-desc">Restore original sample tasks, ₹14,850 balance, goals, habits, and wellness records.</p>
+          </div>
+          <button id="reset-demo-data-btn" type="button" class="btn btn-danger-outline">Reset Demo Data</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFIRMATION MODAL -->
+    <div id="confirm-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+      <div class="modal-card modal-card-sm">
+        <h2 id="confirm-modal-title" class="panel-title">Confirm Action</h2>
+        <p id="confirm-modal-message" class="confirm-message">Are you sure you want to proceed?</p>
+        <div class="modal-actions-right">
+          <button id="confirm-cancel-btn" type="button" class="btn btn-secondary">Cancel</button>
+          <button id="confirm-accept-btn" type="button" class="btn btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Relative Vanilla JS module -->
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

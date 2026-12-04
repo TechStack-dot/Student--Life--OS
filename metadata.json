@@ -1,0 +1,6 @@
+{
+  "name": "STUDENT LIFE OS",
+  "description": "A unified student command center for daily planning, personal finance, goals, habits, wellness, and progress analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
